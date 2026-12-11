@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Tienes un regalo ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- PANTALLA 1: BIENVENIDA CON CORAZÓN -->
+  <section id="unlock-screen" class="unlock-screen">
+    <header class="top-brand">
+      <span id="brand-name"></span>
+      <span class="lang-pill">ES</span>
+    </header>
+
+    <div class="unlock-content">
+      <p class="eyebrow">TIENES UN REGALO</p>
+      <p class="sub-eyebrow">PARA</p>
+      <h1 id="unlock-para" class="script-title">Sofía</h1>
+      <p id="unlock-de" class="from-line">De Fede ❤️</p>
+      <blockquote id="unlock-quote" class="unlock-quote">“Espero que te guste, mi amor. ❤️ Lo hice con todo mi corazón, Especialmente para ti.”</blockquote>
+
+      <p id="unlock-hint" class="unlock-hint">Toca el corazón para descubrir tu regalo.</p>
+
+      <button id="heart-btn" class="heart-btn" aria-label="Toca el corazón">
+        <svg viewBox="0 0 100 90" class="heart-svg">
+          <defs>
+            <linearGradient id="heartGrad" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#9e1b32" />
+              <stop offset="100%" stop-color="#e63956" />
+            </linearGradient>
+            <clipPath id="heartClip">
+              <path d="M50 85 C20 65 5 45 5 27 C5 12 17 2 31 2 C40 2 47 7 50 14 C53 7 60 2 69 2 C83 2 95 12 95 27 C95 45 80 65 50 85 Z" />
+            </clipPath>
+          </defs>
+          <rect id="heart-fill-rect" x="0" y="90" width="100" height="90" fill="url(#heartGrad)" clip-path="url(#heartClip)" />
+          <path d="M50 85 C20 65 5 45 5 27 C5 12 17 2 31 2 C40 2 47 7 50 14 C53 7 60 2 69 2 C83 2 95 12 95 27 C95 45 80 65 50 85 Z"
+                fill="none" stroke="#9e1b32" stroke-width="3.2" />
+        </svg>
+      </button>
+
+      <p id="tap-progress-text" class="tap-progress-text">Cada toque abre un pedacito del recuerdo.</p>
+    </div>
+  </section>
+
+  <!-- CONTENIDO PRINCIPAL DEL REGALO -->
+  <main id="gift-main" class="gift-main hidden">
+    <!-- HERO -->
+    <section class="hero-section">
+      <img id="hero-img" src="" alt="Nuestra foto" class="hero-bg" />
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow light">PARA</p>
+        <h1 id="hero-para" class="hero-title">Sofía</h1>
+        <p id="hero-couple" class="hero-couple">Sofía y Fede</p>
+        <p id="hero-meta" class="hero-meta">DE FEDE • 15 DE DICIEMBRE DE 2021</p>
+      </div>
+    </section>
+
+    <!-- NUESTRA CANCIÓN -->
+    <section class="card-section song-section">
+      <p class="section-eyebrow">NUESTRA CANCIÓN</p>
+      <div class="vinyl-wrapper">
+        <img id="song-cover" src="" alt="Portada" class="vinyl-img" />
+        <button id="song-play-btn" class="vinyl-play-btn" aria-label="Reproducir canción">▶</button>
+      </div>
+      <div class="spotify-card">
+        <div class="spotify-info">
+          <p class="spotify-label">Nuestra canción</p>
+          <h3 id="song-title">De etapa en etapa</h3>
+          <p id="song-artist" class="spotify-artist">Por cada etapa de nuestro amor❤️</p>
+        </div>
+      </div>
+      <audio id="song-audio" preload="none"></audio>
+    </section>
+
+    <!-- GALERÍA CARRUSEL -->
+    <section class="card-section gallery-section">
+      <p class="section-eyebrow">GALERÍA</p>
+      <h2 class="section-title">Momentos que no se borran</h2>
+
+      <div class="carousel-container">
+        <div id="carousel-track" class="carousel-track"></div>
+        <button id="prev-slide" class="carousel-nav prev" aria-label="Anterior">‹</button>
+        <button id="next-slide" class="carousel-nav next" aria-label="Siguiente">›</button>
+        <span id="carousel-counter" class="carousel-counter">1 / 35</span>
+      </div>
+      <div id="carousel-dots" class="carousel-dots"></div>
+    </section>
+
+    <!-- CARTA -->
+    <section class="card-section letter-section">
+      <p class="section-eyebrow">CARTA</p>
+      <div id="letter-body" class="letter-body"></div>
+    </section>
+
+    <!-- LÍNEA DEL TIEMPO -->
+    <section class="card-section timeline-section">
+      <p class="section-eyebrow">RECUERDOS</p>
+      <h2 class="section-title">Nuestra línea del tiempo</h2>
+
+      <div class="days-counter-box">
+        <div id="days-count" class="days-number">0</div>
+        <p class="days-label">DÍAS JUNTOS</p>
+        <p id="days-since" class="days-since">Desde 15 de diciembre de 2021</p>
+        <p id="days-city" class="days-city">📍 Todo empezó en Montevideo</p>
+      </div>
+
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <!-- MENSAJE DE VOZ (DESACTIVADO / COMENTADO)
+    <section class="card-section voice-section">
+      <div class="voice-card">
+        <div class="voice-header">
+          <div class="voice-avatar">🎙️</div>
+          <div>
+            <p class="section-eyebrow left">MENSAJE DE VOZ</p>
+            <p id="voice-from" class="voice-from">De Fede</p>
+          </div>
+        </div>
+        <div class="voice-player">
+          <button id="voice-play-btn" class="voice-play-btn" aria-label="Reproducir nota de voz">▶</button>
+          <div id="voice-waveform" class="voice-waveform"></div>
+          <span id="voice-duration" class="voice-duration">0:02</span>
+        </div>
+        <p id="voice-subtitle" class="voice-subtitle">“Te amo, mi amor. Gracias por todo.”</p>
+        <audio id="voice-audio" preload="none"></audio>
+      </div>
+    </section>
+    -->
+
+    <!-- MAPA DE NUESTROS LUGARES -->
+    <section class="card-section map-section">
+      <p class="section-eyebrow">NUESTROS LUGARES</p>
+      <h2 class="section-title">El mapa de nuestra historia</h2>
+      <p class="section-sub">Cada punto es un lugar que nos ha hecho tal y como somos. Tócalos y revívelos.</p>
+
+      <div id="story-map" class="story-map"></div>
+      <div id="places-list" class="places-list"></div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="closing-section">
+      <img id="closing-img" src="" alt="Cierre" class="closing-bg hidden" />
+      <video id="closing-video" class="closing-bg hidden" autoplay loop muted playsinline></video>
+      <div class="hero-overlay"></div>
+      <div class="closing-content">
+        <span class="closing-heart">❤️</span>
+        <h2 id="closing-couple" class="hero-title">Sofía y Fede</h2>
+        <p id="closing-sub" class="hero-couple">Para Sofía, con todo mi cariño</p>
+        <p id="closing-from" class="hero-meta">— FEDE</p>
+      </div>
+    </section>
+
+    <!-- UNA ÚLTIMA SORPRESA -->
+    <section class="card-section surprise-section">
+      <div class="surprise-icon">❤️</div>
+      <h2 class="section-title">UNA ÚLTIMA SORPRESA</h2>
+      <p class="surprise-text">Mereces muchísimo más de lo que podría darte...<br /><em>Pero aún tengo algo preparado especialmente para ti,<br />en este día luego de 5 años a tu lado.</em></p>
+      <button id="start-quiz-btn" class="primary-btn">Descubrir la sorpresa 🎁</button>
+      <div class="save-memory-wrap">
+        <a id="download-memory-btn" href="DeMiParaTi.html" download="DeMiParaTi.html" class="save-memory-btn">💾 Guardar este recuerdo en mi teléfono</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL QUIZ Y VALE FINAL -->
+  <div id="quiz-modal" class="quiz-modal hidden">
+    <div class="quiz-box">
+      <button id="close-quiz-btn" class="close-quiz-btn" aria-label="Cerrar">✕</button>
+      <div id="quiz-stage">
+        <p class="quiz-intro">Para descubrir tu última sorpresa tendrás que responder unas preguntas sobre nosotros...</p>
+        <div id="quiz-progress" class="quiz-progress"></div>
+        <p id="quiz-step-label" class="section-eyebrow">PREGUNTA 1 DE 4</p>
+        <h3 id="quiz-question" class="quiz-question"></h3>
+        <div id="quiz-options" class="quiz-options"></div>
+        <p id="quiz-feedback" class="quiz-feedback"></p>
+      </div>
+
+      <div id="voucher-stage" class="voucher-stage hidden">
+        <div id="hearts-rain" class="hearts-rain"></div>
+        <h2 class="section-title">Lo has conseguido ❤️</h2>
+        <p class="surprise-text">Esta era la última sorpresa que tenía preparada para ti.</p>
+        <div class="voucher-card">
+          <p class="voucher-tag">✂️ <span id="voucher-title">VALE ESPECIAL</span></p>
+          <p id="voucher-text" class="voucher-text">❤️ Vale por una cena en el restaurante que tú elijas.</p>
+          <p id="voucher-from" class="voucher-from">— FEDE</p>
+        </div>
+        <button id="back-to-gift-btn" class="secondary-btn">Volver al regalo</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/leaflet/leaflet.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
